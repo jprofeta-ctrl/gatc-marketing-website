@@ -6,10 +6,9 @@ let opener = null;
 for (const button of document.querySelectorAll('[data-feature-preview]')) {
   button.addEventListener('click', () => {
     const image = button.querySelector('img');
-    if (!image.complete || !image.naturalWidth) return;
     opener = button;
     previewTitle.textContent = image.alt;
-    previewImage.src = image.currentSrc;
+    previewImage.src = image.currentSrc || image.src;
     previewImage.alt = image.alt;
     preview.showModal();
   });
