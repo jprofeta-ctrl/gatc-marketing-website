@@ -20,11 +20,10 @@
   const cache = new Map();
   root.innerHTML = `<div class="sim-mode" role="group" aria-label="Preview device">
     <button type="button" data-mode="phone">Mobile App</button><button type="button" data-mode="desktop">Desktop App</button>
-    </div><div class="preview-stage"><h3 class="preview-title"></h3>
+    </div><div class="preview-stage">
     <div class="preview-frame"><div class="preview-images"></div></div></div>`;
   const frame = root.querySelector('.preview-frame');
   const images = root.querySelector('.preview-images');
-  const title = root.querySelector('.preview-title');
   const buttons = root.querySelectorAll('[data-mode]');
 
   function preload([label, file]) {
@@ -41,13 +40,11 @@
     const list = slides[mode];
     const id = ++revision;
     current = (index + list.length) % list.length;
-    const [label] = list[current];
     const ready = preload(list[current]);
     preload(list[(current + 1) % list.length]);
     const image = await ready;
     if (id !== revision || !image) return;
     frame.className = 'preview-frame ' + mode;
-    title.textContent = label;
     const cropTop = mode === 'desktop' ? 58 : image.naturalWidth === 430 ? 76 : 72;
     const cropped = document.createElement('div');
     cropped.className = 'preview-crop';
