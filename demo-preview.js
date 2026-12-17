@@ -9,7 +9,7 @@
       ['Employee Documents','employee-documents'], ['My Account','my-account']
     ],
     desktop: [
-      ['Manager Dashboard','manager-dashboard'], ['Daily Roster','daily-roster'],
+      ['Manager Dashboard','manager-dashboard'],
       ['Employee Management','employee-management'], ['Upload Center','upload-center'],
       ['Menu Management','menu-management'], ['Quiz Generator','quiz-generator'],
       ['Announcements','manager-announcements']
@@ -41,15 +41,14 @@
     const list = slides[mode];
     const id = ++revision;
     current = (index + list.length) % list.length;
-    const [label, file] = list[current];
+    const [label] = list[current];
     const ready = preload(list[current]);
     preload(list[(current + 1) % list.length]);
     const image = await ready;
     if (id !== revision || !image) return;
     frame.className = 'preview-frame ' + mode;
     title.textContent = label;
-    // The Daily Roster capture already starts below the demo switch.
-    const cropTop = file === 'daily-roster' ? 0 : mode === 'desktop' ? 58 : image.naturalWidth === 430 ? 76 : 72;
+    const cropTop = mode === 'desktop' ? 58 : image.naturalWidth === 430 ? 76 : 72;
     const cropped = document.createElement('div');
     cropped.className = 'preview-crop';
     const ratio = image.naturalWidth / (image.naturalHeight - cropTop);
