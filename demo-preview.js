@@ -46,14 +46,24 @@
     const list = slides[mode];
     const id = ++revision;
     current = (index + list.length) % list.length;
-    const [label] = list[current];
+    const [label, file] = list[current];
     const ready = preload(list[current]);
     preload(list[(current + 1) % list.length]);
     const image = await ready;
     if (id !== revision || !image) return;
     frame.className = 'preview-frame ' + mode;
     title.textContent = label;
-    images.replaceChildren(image);
+    // The Daily Roster capture already starts below the demo switch.
+    const cropTop = file === 'daily-roster' ? 0 : mode === 'desktop' ? 58 : image.naturalWidth === 430 ? 76 : 72;
+    const cropped = document.createElement('div');
+    cropped.className = 'preview-crop';
+    const ratio = image.naturalWidth / (image.naturalHeight - cropTop);
+    const frameRatio = mode === 'desktop' ? 1280 / 662 : 400 / 752;
+    cropped.style.width = Math.min(100, 100 * ratio / frameRatio) + '%';
+    cropped.style.aspectRatio = String(ratio);
+    image.style.marginTop = (-100 * cropTop / image.naturalWidth) + '%';
+    cropped.append(image);
+    images.replaceChildren(cropped);
   }
 
   function rotate() {
