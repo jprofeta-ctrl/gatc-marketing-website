@@ -3,21 +3,16 @@
   if (!root) return;
   const slides = {
     phone: [
-      ['Home Dashboard','home-dashboard'], ['Pre-Shifts','pre-shifts'],
-      ['Announcements','announcements'], ['My Schedule','my-schedule'],
-      ['Shift Trades','shift-trades'], ['Time Off Requests','time-off'],
-      ['Availability','availability'], ['My Tips','my-tips'],
-      ['Menu Guide','menu-guide'], ['Menu Assistant','menu-assistant'],
-      ['Flashcards','flashcards'], ['Quizzes','quizzes'], ['Quiz Results','quiz-results'],
+      ['Home Dashboard','home-dashboard'], ['Announcements','announcements'],
+      ['My Schedule','my-schedule'], ['Time Off Requests','time-off'],
+      ['Availability','availability'], ['My Tips','my-tips'], ['Menu Guide','menu-guide'],
       ['Employee Documents','employee-documents'], ['My Account','my-account']
     ],
     desktop: [
-      ['Manager Dashboard','manager-dashboard'], ['Schedule Builder','schedule-builder'],
-      ['Daily Roster','daily-roster'], ['Manager Logbook','manager-logbook'],
-      ['Pending Requests','pending-requests'], ['Employee Management','employee-management'],
-      ['Availability Approvals','availability-approvals'],
-      ['Upload Center','upload-center'], ['Menu Management','menu-management'],
-      ['Quiz Generator','quiz-generator'], ['Announcements','manager-announcements']
+      ['Manager Dashboard','manager-dashboard'], ['Daily Roster','daily-roster'],
+      ['Employee Management','employee-management'], ['Upload Center','upload-center'],
+      ['Menu Management','menu-management'], ['Quiz Generator','quiz-generator'],
+      ['Announcements','manager-announcements']
     ]
   };
   let mode = 'phone', current = 0, timer, touch, revision = 0;
