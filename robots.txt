@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /restaurant/
+Disallow: /owner
+Disallow: /customer/
+Disallow: /administrator/
+Disallow: /start-setup
+Disallow: /start-free-trial
+Disallow: /login
+Disallow: /billing/
+Disallow: /webhooks/
+Disallow: /api/
+Disallow: /docs/
+Sitemap: https://gatcapp.com/sitemap.xml
