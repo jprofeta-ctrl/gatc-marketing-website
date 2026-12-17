@@ -1,0 +1,31 @@
+.simulator .sim-mode { margin: 0 0 16px; }
+.preview-layout { display:grid; grid-template-columns:minmax(210px, 260px) minmax(0,1fr); gap:24px; align-items:start; }
+.preview-nav { border:1px solid var(--line); border-radius:16px; padding:14px; background:#f1f6f7; }
+.preview-groups,.preview-categories,.preview-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.preview-groups { padding-bottom:12px; border-bottom:1px solid var(--line); }
+.preview-categories { padding-top:12px; flex-direction:column; }
+.preview-nav button,.preview-controls button { font:600 14px Arial,sans-serif; color:var(--ink); border:1px solid #c5d8dc; background:white; border-radius:10px; padding:9px 11px; min-height:40px; cursor:pointer; }
+.preview-groups button { font-size:12px; padding:7px 9px; min-height:34px; }
+.preview-nav button[aria-pressed=true],.preview-nav button[aria-current=true],.preview-controls button { background:var(--teal); color:white; border-color:var(--teal); }
+.preview-categories button { text-align:left; }
+.preview-stage { min-width:0; text-align:center; }
+.preview-title { font-size:20px; margin:0 0 10px; }
+.preview-frame { margin:auto; background:var(--navy); padding:7px; border-radius:22px; max-width:290px; overflow:hidden; touch-action:pan-y; }
+.preview-frame.desktop { max-width:100%; border-radius:12px; }
+.preview-images { aspect-ratio:430/870; display:grid; place-items:center; }
+.preview-frame.desktop .preview-images { aspect-ratio:16/9; }
+.preview-images img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; border-radius:15px; }
+.preview-frame.desktop img { border-radius:5px; }
+.preview-frame:has(.preview-unavailable:not([hidden])) .preview-images { display:none; }
+.preview-unavailable { color:white; padding:50px 12px; margin:0; }
+.preview-controls { justify-content:center; align-items:center; margin-top:12px; }
+.preview-count { color:var(--muted); font-size:13px; min-width:42px; }
+@media(max-width:760px) {
+  .preview-layout { grid-template-columns:1fr; gap:14px; }
+  .preview-nav { padding:10px; }
+  .preview-categories { flex-direction:row; padding-top:8px; }
+  .preview-nav button { min-height:36px; padding:7px 9px; font-size:13px; }
+  .preview-frame { max-width:230px; }
+}
+@media(prefers-reduced-motion:reduce) { .preview-stage * { animation:none!important; transition:none!important; } }
+
