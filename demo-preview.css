@@ -1,8 +1,8 @@
 .simulator .sim-mode{margin:0 0 12px}
 .preview-stage{width:100%;min-width:0;text-align:center}
 .preview-select{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 12px;font:600 14px Arial}
-.preview-select select,.preview-controls button,.preview-dialog button{font:600 14px Arial,sans-serif;border:1px solid #087f83;border-radius:12px;min-height:40px;padding:8px 12px}
-.preview-select select{background:white;color:#142c40;max-width:70%}
+.preview-select select,.preview-controls button,.preview-dialog button{font:600 14px Arial,sans-serif;border:1px solid #184fda;border-radius:12px;min-height:40px;padding:8px 12px}
+.preview-select select{background:white;color:#081944;max-width:70%}
 .preview-frame{margin:auto;background:var(--navy);padding:7px;border-radius:22px;max-width:290px;overflow:hidden;touch-action:pan-y}
 .preview-frame.desktop{max-width:850px;border-radius:12px}
 .preview-images{aspect-ratio:400/752;display:grid;place-items:center;overflow:hidden}
@@ -11,10 +11,10 @@
 .preview-frame.desktop .preview-crop{border-radius:5px}
 .preview-crop img{display:block;width:100%;height:auto}
 .preview-controls,.preview-dialog-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px}
-.preview-controls button,.preview-dialog button{color:white;background:#087f83;cursor:pointer}
+.preview-controls button,.preview-dialog button{color:white;background:#184fda;cursor:pointer}
 .preview-count{color:var(--muted);font-size:13px;min-width:40px}
-.preview-dialog{width:min(96vw,1200px);max-width:96vw;max-height:94vh;border:0;border-radius:14px;background:#10283d;color:white;padding:14px;overflow:auto}
-.preview-dialog::backdrop{background:#10283dbb}
+.preview-dialog{width:min(96vw,1200px);max-width:96vw;max-height:94vh;border:0;border-radius:14px;background:#081944;color:white;padding:14px;overflow:auto}
+.preview-dialog::backdrop{background:#081944bb}
 .preview-dialog-controls{margin:0 0 12px}
 .dialog-image img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:auto}
 @media(max-width:760px){.preview-frame.phone{max-width:230px}.preview-controls{gap:5px}}
