@@ -26,15 +26,8 @@
   const cache = new Map();
   root.innerHTML = '<div class="sim-mode" role="group" aria-label="Preview device">' +
     '<button type="button" data-mode="phone">Mobile App</button><button type="button" data-mode="desktop">Desktop App</button></div>' +
-    '<div class="preview-stage"><label class="preview-select">Feature <select aria-label="Choose feature preview"></select></label>' +
-    '<div class="preview-frame"><div class="preview-images"></div></div>' +
-    '<div class="preview-controls"><button type="button" data-prev>Previous</button><span class="preview-count" aria-live="off"></span>' +
-    '<button type="button" data-next>Next</button><button type="button" data-full>Full screen</button></div></div>' +
-    '<dialog class="preview-dialog" aria-label="Full screen application preview"><div class="preview-dialog-controls">' +
-    '<button type="button" data-prev>Previous</button><span class="dialog-title"></span><button type="button" data-next>Next</button>' +
-    '<button type="button" data-close>Close</button></div><div class="dialog-image"></div></dialog>';
+    '<div class="preview-stage"><div class="preview-frame"><div class="preview-images"></div></div></div>';
   const frame = root.querySelector('.preview-frame'), images = root.querySelector('.preview-images');
-  const select = root.querySelector('select'), dialog = root.querySelector('dialog');
   const buttons = root.querySelectorAll('[data-mode]');
   function load(slide) {
     const src = slide[2] || '/images/demo/' + slide[1] + '.webp';
@@ -49,12 +42,10 @@
   async function show(index) {
     const list = slides[mode], id = ++revision;
     current = (index + list.length) % list.length;
-    select.value = String(current);
-    root.querySelector('.preview-count').textContent = (current + 1) + ' / ' + list.length;
     const image = await load(list[current]);
     if (id !== revision) return;
     if (!image) {
-      images.textContent = 'Preview unavailable. Try the next feature.';
+      if (!images.firstChild) images.textContent = 'Preview unavailable.';
       return;
     }
     load(list[(current + 1) % list.length]);
@@ -70,37 +61,20 @@
     visible.style.marginTop = (-100 * top / image.naturalWidth) + '%';
     crop.append(visible);
     images.replaceChildren(crop);
-    if (dialog.open) {
-      dialog.querySelector('.dialog-title').textContent = list[current][0];
-      dialog.querySelector('.dialog-image').replaceChildren(image.cloneNode());
-    }
+
   }
   function rotate() {
     clearInterval(timer);
-    if (!reduced.matches && !document.hidden && !dialog.open && !root.contains(document.activeElement))
+    if (!reduced.matches && !document.hidden)
       timer = setInterval(() => show(current + 1), 2000);
   }
   function setMode(next) {
     mode = next;
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    select.replaceChildren(...slides[mode].map(([label], i) => new Option(label, i)));
     show(0);
     rotate();
   }
   buttons.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  select.addEventListener('change', () => { show(Number(select.value)); rotate(); });
-  root.querySelectorAll('[data-prev]').forEach(b => b.addEventListener('click', () => { show(current - 1); rotate(); }));
-  root.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { show(current + 1); rotate(); }));
-  root.querySelector('[data-full]').addEventListener('click', () => {
-    dialog.showModal(); show(current); rotate();
-  });
-  root.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', rotate);
-  dialog.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault(); show(current + (e.key === 'ArrowRight' ? 1 : -1));
-    }
-  });
   frame.addEventListener('touchstart', e => {
     touch = [e.changedTouches[0].clientX, e.changedTouches[0].clientY];
   }, {passive:true});
@@ -111,8 +85,6 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
     rotate();
   }, {passive:true});
-  root.addEventListener('focusin', rotate);
-  root.addEventListener('focusout', () => setTimeout(rotate, 0));
   document.addEventListener('visibilitychange', rotate);
   reduced.addEventListener('change', rotate);
   setMode('phone');
