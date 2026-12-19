@@ -1,19 +1,403 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="GATC Restaurant Operations help and frequently asked questions."><title>Restaurant Software Help Center | GATC</title><link rel="canonical" href="https://gatcapp.com/help.html"><style>
-:root{--navy:#102d39;--teal:#397b7a;--paper:#f8f7f2;--line:#d9ded9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.6 Arial,sans-serif}header,footer{background:var(--navy);color:white;padding:20px 24px}header a,footer a{color:white}header div,footer div{max-width:820px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}main{max-width:820px;margin:auto;padding:48px 24px}h1{font:400 clamp(38px,7vw,65px)/1.1 Georgia,serif;margin:0 0 14px}h2{font:400 29px Georgia,serif;margin-top:36px}p{margin-top:0;color:#52656b}label{display:block;font-weight:600;margin:20px 0 8px}input{width:100%;padding:14px;border:1px solid #97aaa9;background:white;border-radius:9px;font:inherit}details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0}a{color:#286b6d}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.contact{background:#e8eeea;padding:24px;border-radius:12px;margin-top:42px}.button{display:inline-block;background:var(--teal);color:white;padding:12px 20px;border-radius:9px;text-decoration:none}footer{font-size:13px}[hidden]{display:none!important}
-</style></head><body><header><div><a href="/" aria-label="GATC home"><strong>GATC</strong> · Restaurant Operations</a><a href="/">Back to website</a></div></header><main><h1>Help Center</h1><p>Find answers to common questions about setup, scheduling, accounts and billing.</p><label for="search">Search frequently asked questions</label><input id="search" type="search" placeholder="Search help…" autocomplete="off"><p id="count" role="status"></p><section class="category"><h2>Getting started</h2><details><summary>How do I set up my restaurant?</summary><p>Choose Start Setup from the pricing section, create your account, complete the setup wizard, review your menu and submit your setup. Follow the checkout and activation instructions.</p></details>
-<details><summary>Can I save my setup and finish later?</summary><p>Yes. Select Resume Saved Setup and sign in with the credentials you originally used.</p></details>
-<details><summary>What are the setup and subscription costs?</summary><p>Standard pricing is $149 per month per restaurant location, plus a one-time setup fee of $0 for Self-Service, $299 for Assisted Setup or $599 for Full-Service Custom Setup. Review your agreed price at checkout.</p></details></section>
-<section class="category"><h2>Account</h2><details><summary>How do employees join?</summary><p>Ask your restaurant manager for the private invitation link. Follow the registration instructions and use your own account.</p></details>
-<details><summary>How do I install GATC on my phone?</summary><p>Open your restaurant app in a supported mobile browser. Look for Add to Home Screen or Install App in the browser menu or share menu.</p></details>
-<details><summary>Why can’t I sign in?</summary><p>Check your restaurant-specific app link, email and password. Ask your manager about account approval. If repeated attempts are temporarily blocked, retry later. Contact support if the problem continues.</p></details></section>
-<section class="category"><h2>Scheduling</h2><details><summary>Where do I find my shifts?</summary><p>Open My Schedule and select the appropriate week. Ask your manager if a posted shift appears incorrect or missing.</p></details>
-<details><summary>How do I request time off or change availability?</summary><p>Use the Time Off or Availability controls on your schedule page. Your manager reviews requests.</p></details>
-<details><summary>Can I release or trade a shift?</summary><p>Open the relevant shift and use Release/Trade/Offer if available. Follow the request process and confirm manager approval before changing your plans.</p></details></section>
-<section class="category"><h2>Menu &amp; training</h2><details><summary>How do I study the menu?</summary><p>Use Menu Guide, Menu Assistant and the available study tools. Always verify ingredients and allergens with your restaurant’s approved information and manager; AI responses are not a substitute for allergy safety procedures.</p></details></section>
-<section class="category"><h2>Billing</h2><details><summary>What if I paid but setup is still pending?</summary><p>Check the payment status. Do not pay again if you already received a receipt. Contact support with the payment date and receipt reference.</p></details>
-<details><summary>How do I manage or cancel my subscription?</summary><p>Restaurant owners can open Manage subscription from My Account to access Stripe billing management. If access is restricted, follow the billing recovery link on the unavailable page or contact support. Cancellation stops future renewals under the applicable terms.</p></details>
-<details><summary>How do I request my restaurant data after cancellation?</summary><p>Contact support as the authorized restaurant owner within 30 days of subscription end. Active data is scheduled for deletion after 60 days, subject to the current customer terms, privacy policy and applicable legal requirements.</p></details></section>
-<section class="category"><h2>Support</h2><details><summary>How do I report an issue?</summary><p>Use Contact Support in your restaurant app or email support@gatcapp.com. Include your restaurant name, affected feature, device/browser and approximate time. Never include passwords, card numbers or private employee records.</p></details></section><section class="contact"><h2 style="margin-top:0">Still need help?</h2><p>Contact our support team. For restaurant-specific scheduling and permissions, speak with your manager.</p><a class="button" href="mailto:support@gatcapp.com">Contact Support</a></section></main><footer><div><span>GATC Restaurant Operations</span><a href="/customer-terms.html">Customer Terms</a><a href="/privacy.html">Privacy Policy</a></div></footer><script>
-const search=document.getElementById('search'),categories=[...document.querySelectorAll('.category')],count=document.getElementById('count');search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const category of categories){let visible=0;for(const item of category.querySelectorAll('details')){const t=(category.querySelector('h2').textContent+' '+item.textContent).toLowerCase();item.hidden=!q.every(word=>t.includes(word));if(!item.hidden){visible++;n++}}category.hidden=!visible}count.textContent=q.length?(n?n+' matching '+(n===1?'answer':'answers'):'No matching answers. Try another search or contact support.') :''});
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10283d">
+  <meta name="description" content="GATC Restaurant Operations help and frequently asked questions.">
+  <title>Restaurant Software Help Center | GATC</title>
+  <link rel="canonical" href="https://gatcapp.com/help.html">
+  <style>
+    :root {
+      --navy: #10283d;
+      --ink: #142c40;
+      --teal: #086f73;
+      --mint: #e8f5f4;
+      --muted: #485e6b;
+      --line: #d8e4e8;
+      --surface: #f4f8fa;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font: 16px/1.55 Arial, Helvetica, sans-serif;
+    }
+    a { color: var(--teal); }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .wrap { width: min(100% - 40px, 1024px); margin-inline: auto; }
+
+    header { background: white; }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+    .logo { display: block; width: 124px; flex: 0 0 auto; }
+    .logo svg { display: block; width: 100%; height: auto; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-link:hover, footer a:hover { text-decoration: underline; }
+
+    .hero {
+      padding: clamp(30px, 5vw, 54px) 0;
+      color: white;
+      background: linear-gradient(125deg, var(--navy), #19465a);
+    }
+    h1 { margin: 0; font-size: clamp(38px, 6vw, 62px); line-height: 1.06; letter-spacing: -.04em; }
+    .hero p { margin: 12px 0 22px; color: #deedf1; max-width: 50ch; }
+    .search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      max-width: 600px;
+    }
+    .search-field::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 17px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .search-field::after {
+      content: "";
+      position: absolute;
+      left: 28px;
+      top: 29px;
+      width: 7px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--teal);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+      min-height: 50px;
+      padding: 12px 16px 12px 46px;
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+    }
+    input::placeholder { color: var(--muted); opacity: 1; }
+    input:focus-visible { outline-color: #83d8d2; }
+
+    .help-content {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      align-items: start;
+      gap: 28px;
+      padding-block: 30px 48px;
+    }
+    .topics {
+      position: sticky;
+      top: 20px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+    .topics[hidden] + .answers { grid-column: 1 / -1; }
+    .topics h2 { margin: 0 0 8px; padding-inline: 10px; font-size: 15px; }
+    .topics ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .topics a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .topics a:is(:hover, :focus-visible) { color: var(--teal); background: var(--mint); }
+
+    .category { margin-bottom: 18px; scroll-margin-top: 20px; }
+    .category h2 { margin: 0; padding: 0 0 9px 2px; font-size: 22px; line-height: 1.25; }
+    .questions {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+    details + details { border-top: 1px solid var(--line); }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      min-height: 54px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin: -4px 3px 0 0;
+      flex: 0 0 auto;
+      border-right: 2px solid var(--teal);
+      border-bottom: 2px solid var(--teal);
+      transform: rotate(45deg);
+    }
+    summary:focus-visible { outline-offset: -4px; }
+    summary:hover, details[open] > summary { color: var(--teal); background: var(--mint); }
+    details[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+    details p { margin: 0; padding: 14px 18px 18px; color: var(--muted); }
+
+    #count { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    #count:empty { margin: 0; }
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 26px;
+      padding: 20px;
+      border: 1px solid #c8e4e2;
+      border-radius: 16px;
+      background: var(--mint);
+    }
+    .contact h2 { margin: 0 0 4px; font-size: 21px; }
+    .contact p { margin: 0; color: var(--muted); font-size: 14px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--teal);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: #075c60; }
+
+    footer { padding: 20px 0; background: var(--navy); color: #deedf1; font-size: 13px; }
+    .footer-inner, .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer-inner { justify-content: space-between; align-items: center; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; color: white; text-decoration: none; }
+    footer a:focus-visible { outline-color: #83d8d2; }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .help-content { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 18px 32px; }
+      .topics { position: static; padding: 0; background: none; border: 0; }
+      .topics h2 { padding: 0; font-size: 14px; }
+      .topics ul { display: flex; flex-wrap: wrap; gap: 6px; }
+      .topics a {
+        padding-inline: 11px;
+        border: 1px solid var(--line);
+        background: white;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .contact { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="GATC home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 118" aria-hidden="true"><path fill="#259da7" d="M103 29 C143 9 187 0 219 5 C244 9 253 20 251 32 C246 17 227 12 208 12 C171 10 136 19 103 29Z"/><text x="160" y="89" text-anchor="middle" font-family="'Times New Roman', Times, 'Liberation Serif', serif" font-size="83" font-weight="400" letter-spacing="-3" fill="#10283d" textLength="238" lengthAdjust="spacingAndGlyphs">GATC</text><text x="160" y="110" fill="#10283d" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" letter-spacing="3.1" textLength="280" lengthAdjust="spacing">RESTAURANT OPERATIONS</text></svg></a>
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to website</a>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Help Center</h1>
+        <p>Find answers to common questions about setup, scheduling, accounts and billing.</p>
+        <div class="search-field" role="search" aria-label="Help Center">
+          <input id="search" type="search" aria-label="Search frequently asked questions" placeholder="Search questions and answers…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+    <div class="wrap help-content">
+      <nav class="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title">Browse by topic</h2>
+        <ul>
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#account">Account</a></li>
+          <li><a href="#scheduling">Scheduling</a></li>
+          <li><a href="#menu-training">Menu &amp; training</a></li>
+          <li><a href="#billing">Billing</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+      <div class="answers">
+        <p id="count" role="status"></p>
+        <section class="category" id="getting-started" aria-labelledby="getting-started-title">
+          <h2 id="getting-started-title">Getting started</h2>
+          <div class="questions">
+            <details>
+              <summary>How do I set up my restaurant?</summary>
+              <p>Choose Start Setup from the pricing section, create your account, complete the setup wizard, review your menu and submit your setup. Follow the checkout and activation instructions.</p>
+            </details>
+            <details>
+              <summary>Can I save my setup and finish later?</summary>
+              <p>Yes. Select Resume Saved Setup and sign in with the credentials you originally used.</p>
+            </details>
+            <details>
+              <summary>What are the setup and subscription costs?</summary>
+              <p>Standard pricing is $149 per month per restaurant location, plus a one-time setup fee of $0 for Self-Service, $299 for Assisted Setup or $599 for Full-Service Custom Setup. Review your agreed price at checkout.</p>
+            </details>
+          </div>
+        </section>
+        <section class="category" id="account" aria-labelledby="account-title">
+          <h2 id="account-title">Account</h2>
+          <div class="questions">
+            <details>
+              <summary>How do employees join?</summary>
+              <p>Ask your restaurant manager for the private invitation link. Follow the registration instructions and use your own account.</p>
+            </details>
+            <details>
+              <summary>How do I install GATC on my phone?</summary>
+              <p>Open your restaurant app in a supported mobile browser. Look for Add to Home Screen or Install App in the browser menu or share menu.</p>
+            </details>
+            <details>
+              <summary>Why can’t I sign in?</summary>
+              <p>Check your restaurant-specific app link, email and password. Ask your manager about account approval. If repeated attempts are temporarily blocked, retry later. Contact support if the problem continues.</p>
+            </details>
+          </div>
+        </section>
+        <section class="category" id="scheduling" aria-labelledby="scheduling-title">
+          <h2 id="scheduling-title">Scheduling</h2>
+          <div class="questions">
+            <details>
+              <summary>Where do I find my shifts?</summary>
+              <p>Open My Schedule and select the appropriate week. Ask your manager if a posted shift appears incorrect or missing.</p>
+            </details>
+            <details>
+              <summary>How do I request time off or change availability?</summary>
+              <p>Use the Time Off or Availability controls on your schedule page. Your manager reviews requests.</p>
+            </details>
+            <details>
+              <summary>Can I release or trade a shift?</summary>
+              <p>Open the relevant shift and use Release/Trade/Offer if available. Follow the request process and confirm manager approval before changing your plans.</p>
+            </details>
+          </div>
+        </section>
+        <section class="category" id="menu-training" aria-labelledby="menu-training-title">
+          <h2 id="menu-training-title">Menu &amp; training</h2>
+          <div class="questions">
+            <details>
+              <summary>How do I study the menu?</summary>
+              <p>Use Menu Guide, Menu Assistant and the available study tools. Always verify ingredients and allergens with your restaurant’s approved information and manager; AI responses are not a substitute for allergy safety procedures.</p>
+            </details>
+          </div>
+        </section>
+        <section class="category" id="billing" aria-labelledby="billing-title">
+          <h2 id="billing-title">Billing</h2>
+          <div class="questions">
+            <details>
+              <summary>What if I paid but setup is still pending?</summary>
+              <p>Check the payment status. Do not pay again if you already received a receipt. Contact support with the payment date and receipt reference.</p>
+            </details>
+            <details>
+              <summary>How do I manage or cancel my subscription?</summary>
+              <p>Restaurant owners can open Manage subscription from My Account to access Stripe billing management. If access is restricted, follow the billing recovery link on the unavailable page or contact support. Cancellation stops future renewals under the applicable terms.</p>
+            </details>
+            <details>
+              <summary>How do I request my restaurant data after cancellation?</summary>
+              <p>Contact support as the authorized restaurant owner within 30 days of subscription end. Active data is scheduled for deletion after 60 days, subject to the current customer terms, privacy policy and applicable legal requirements.</p>
+            </details>
+          </div>
+        </section>
+        <section class="category" id="support" aria-labelledby="support-title">
+          <h2 id="support-title">Support</h2>
+          <div class="questions">
+            <details>
+              <summary>How do I report an issue?</summary>
+              <p>Use Contact Support in your restaurant app or email support@gatcapp.com. Include your restaurant name, affected feature, device/browser and approximate time. Never include passwords, card numbers or private employee records.</p>
+            </details>
+          </div>
+        </section>
+        <section class="contact" aria-labelledby="contact-title">
+          <div>
+            <h2 id="contact-title">Still need help?</h2>
+            <p>For restaurant-specific scheduling and permissions, speak with your manager.</p>
+          </div>
+          <a class="button" href="mailto:support@gatcapp.com">Contact Support</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>GATC Restaurant Operations</span>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="/customer-terms.html">Customer Terms</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const search = document.getElementById('search');
+    const count = document.getElementById('count');
+    const topics = document.querySelector('.topics');
+    const categories = Array.from(topics.querySelectorAll('a'), link => {
+      const section = document.getElementById(link.hash.slice(1));
+      const title = section.querySelector('h2').textContent;
+      const questions = Array.from(section.querySelectorAll('details'), item => ({
+        item,
+        text: (title + ' ' + item.textContent).toLowerCase()
+      }));
+      return { section, topic: link.parentElement, questions };
+    });
+
+    function filterQuestions() {
+      const words = search.value.toLowerCase().match(/\S+/g) || [];
+      let matches = 0;
+
+      for (const { section, topic, questions } of categories) {
+        let hasMatches = false;
+        for (const { item, text } of questions) {
+          const match = words.every(word => text.includes(word));
+          item.hidden = !match;
+          if (match) {
+            hasMatches = true;
+            matches += 1;
+          }
+        }
+        section.hidden = topic.hidden = !hasMatches;
+      }
+
+      topics.hidden = matches === 0;
+      const resultLabel = matches === 1 ? 'answer' : 'answers';
+      const status = matches ? matches + ' matching ' + resultLabel :
+        'No matching answers. Try another search or contact support.';
+      count.textContent = words.length ? status : '';
+    }
+
+    search.addEventListener('input', filterQuestions);
+    window.addEventListener('pageshow', filterQuestions);
+  </script>
+</body>
+</html>
