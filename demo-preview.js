@@ -103,6 +103,17 @@
     '<div class="preview-stage"><div class="preview-frame"><div class="preview-images"></div></div></div>';
   const frame = root.querySelector('.preview-frame'), images = root.querySelector('.preview-images');
   const buttons = root.querySelectorAll('[data-mode]');
+  function finishTransition() {
+    const visible = images.lastElementChild;
+    if (!visible) return;
+    visible.classList.remove('preview-enter');
+    while (images.firstElementChild !== visible) images.firstElementChild.remove();
+  }
+  images.addEventListener('animationend', event => {
+    if (event.animationName === 'preview-enter' && event.target === images.lastElementChild) {
+      finishTransition();
+    }
+  });
   function load(device, index) {
     const prefix = device === 'desktop' ? 'D' : 'M';
     const number = String(index + 1).padStart(2, '0');
@@ -131,17 +142,14 @@
       return;
     }
 
+    finishTransition();
     const previous = images.lastElementChild;
     const fade = previous && previous !== image &&
       frame.classList.contains(device) && !reduced.matches;
     frame.className = 'preview-frame ' + device;
-    image.classList.remove('preview-enter');
     if (fade) {
-      images.replaceChildren(previous, image);
       image.classList.add('preview-enter');
-      image.addEventListener('animationend', () => {
-        if (images.lastElementChild === image) previous.remove();
-      }, {once: true});
+      images.append(image);
     } else {
       images.replaceChildren(image);
     }
@@ -169,6 +177,9 @@
     rotate();
   }, {passive:true});
   document.addEventListener('visibilitychange', rotate);
-  reduced.addEventListener('change', rotate);
+  reduced.addEventListener('change', () => {
+    finishTransition();
+    rotate();
+  });
   setMode('phone');
 })();
