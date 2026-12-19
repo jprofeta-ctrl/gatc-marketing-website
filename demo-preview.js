@@ -3,23 +3,97 @@
   if (!root) return;
   const slides = {
     phone: [
-      ['Home Dashboard','home-dashboard'], ['Menu Guide','menu-guide'],
-      ['Menu Assistant','menu-assistant'], ['Pre-Shifts','pre-shifts'],
-      ['My Schedule','my-schedule'], ['Shift Trades','shift-trades'],
-      ['Time Off Requests','time-off'], ['Availability','availability'],
-      ['My Tips','my-tips'], ['Announcements','announcements'],
-      ['Flashcards','flashcards'], ['Quizzes','quizzes'], ['Quiz Results','quiz-results'],
-      ['Employee Documents','employee-documents'], ['My Account','my-account'],
-      ['Study','training','/images/training.webp']
+      "Home",
+      "Pre-Shifts",
+      "Employee Documents",
+      "My Schedule",
+      "Availability",
+      "My Tips",
+      "Study",
+      "My Account",
+      "Menu Assistant",
+      "Time Off",
+      "User Guide",
+      "Menu Guide",
+      "Starters",
+      "Lunch",
+      "Entrées",
+      "Dinner",
+      "Salads",
+      "Desserts",
+      "Cocktails",
+      "Kids",
+      "Non-Alcoholic",
+      "Shift Requests",
+      "Available for Pickup",
+      "Flashcards",
+      "Quizzes",
+      "Quiz Results",
+      "Notifications",
+      "Announcements",
+      "Daily Roster",
+      "Generate Flashcards",
+      "Tomato Burrata",
+      "Crispy Calamari",
+      "Citrus Salad",
+      "Classic Caesar",
+      "Harbor Burger",
+      "Grilled Fish Tacos",
+      "Roasted Salmon",
+      "Wild Mushroom Risotto",
+      "Steak Frites",
+      "Rosemary Roast Chicken",
+      "Chocolate Tart",
+      "Vanilla Crème Brûlée",
+      "Coastal Margarita",
+      "Espresso Martini",
+      "Strawberry Lemonade",
+      "Kids’ Mac and Cheese",
+      "Menu Quiz",
+      "Salmon · Ingredients",
+      "Burrata · Photo",
+      "Menu Search",
     ],
     desktop: [
-      ['Manager Dashboard','manager-dashboard'], ['Schedule Builder','schedule-builder'],
-      ['Daily Roster','daily-roster'], ['Manager Logbook','manager-logbook'],
-      ['Pending Requests','pending-requests'], ['Employee Management','employee-management'],
-      ['Availability Approvals','availability-approvals'], ['Upload Center','upload-center'],
-      ['Menu Management','menu-management'], ['Quiz Generator','quiz-generator'],
-      ['Announcements','manager-announcements']
-    ]
+      "Manager Dashboard",
+      "Schedule Builder",
+      "Manager Logbook",
+      "Menu Assistant",
+      "Upload Center",
+      "Menu Management",
+      "Announcements",
+      "Pre-Shifts",
+      "Manager Account",
+      "Study",
+      "Manager Schedule",
+      "Employee Management",
+      "Signup Requests",
+      "Login Activity",
+      "Starters",
+      "Lunch",
+      "Entrées",
+      "Dinner",
+      "Salads",
+      "Desserts",
+      "Cocktails",
+      "Kids",
+      "Non-Alcoholic",
+      "Pending Requests",
+      "Pending Availability",
+      "Quiz Generator",
+      "Menu Upload",
+      "Employee Certifications",
+      "Notes",
+      "Quizzes",
+      "User Guide",
+      "Auto-fill Week",
+      "Print Schedule",
+      "Salmon · Ingredients",
+      "Tips Upload",
+      "Schedule Upload",
+      "Cocktail Upload",
+      "Post Announcement",
+    ],
   };
   let mode = 'phone', current = 0, timer, touch, revision = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,39 +103,48 @@
     '<div class="preview-stage"><div class="preview-frame"><div class="preview-images"></div></div></div>';
   const frame = root.querySelector('.preview-frame'), images = root.querySelector('.preview-images');
   const buttons = root.querySelectorAll('[data-mode]');
-  function load(slide) {
-    const src = slide[2] || '/images/demo/' + slide[1] + '.webp';
+  function load(device, index) {
+    const prefix = device === 'desktop' ? 'D' : 'M';
+    const number = String(index + 1).padStart(2, '0');
+    const src = '/images/previews/' + prefix + number + '.webp';
     if (!cache.has(src)) {
       const img = new Image();
-      img.alt = slide[0] + ' application preview';
+      img.alt = slides[device][index] + ' application preview';
       img.src = src;
-      cache.set(src, img.decode().then(() => img, () => null));
+      cache.set(src, img.decode().then(() => img, () => {
+        cache.delete(src);
+        return null;
+      }));
+      if (cache.size > 3) cache.delete(cache.keys().next().value);
     }
     return cache.get(src);
   }
   async function show(index) {
-    const list = slides[mode], id = ++revision;
-    current = (index + list.length) % list.length;
-    const image = await load(list[current]);
+    const device = mode, count = slides[device].length, id = ++revision;
+    current = (index + count) % count;
+    const image = await load(device, current);
     if (id !== revision) return;
+
+    load(device, (current + 1) % count);
     if (!image) {
-      if (!images.firstChild) images.textContent = 'Preview unavailable.';
+      if (!images.firstElementChild) images.textContent = 'Preview unavailable.';
       return;
     }
-    load(list[(current + 1) % list.length]);
-    frame.className = 'preview-frame ' + mode;
-    const crop = document.createElement('div');
-    crop.className = 'preview-crop';
-    const top = mode === 'desktop' ? 58 : image.naturalWidth === 430 ? 76 : 72;
-    const ratio = image.naturalWidth / Math.max(1, image.naturalHeight - top);
-    const target = mode === 'desktop' ? 1280 / 662 : 400 / 752;
-    crop.style.width = Math.min(100, 100 * ratio / target) + '%';
-    crop.style.aspectRatio = String(ratio);
-    const visible = image.cloneNode();
-    visible.style.marginTop = (-100 * top / image.naturalWidth) + '%';
-    crop.append(visible);
-    images.replaceChildren(crop);
 
+    const previous = images.lastElementChild;
+    const fade = previous && previous !== image &&
+      frame.classList.contains(device) && !reduced.matches;
+    frame.className = 'preview-frame ' + device;
+    image.classList.remove('preview-enter');
+    if (fade) {
+      images.replaceChildren(previous, image);
+      image.classList.add('preview-enter');
+      image.addEventListener('animationend', () => {
+        if (images.lastElementChild === image) previous.remove();
+      }, {once: true});
+    } else {
+      images.replaceChildren(image);
+    }
   }
   function rotate() {
     clearInterval(timer);
