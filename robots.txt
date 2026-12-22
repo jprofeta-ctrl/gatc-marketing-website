@@ -10,4 +10,4 @@ Disallow: /billing/
 Disallow: /webhooks/
 Disallow: /api/
 Disallow: /docs/
-Sitemap: https://gatcapp.com/sitemap.xml
+Sitemap: https://www.gatcapp.com/sitemap.xml
