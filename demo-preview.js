@@ -93,7 +93,7 @@
   function rotate() {
     clearInterval(timer);
     if (!reduced.matches && !document.hidden)
-      timer = setInterval(() => show(current + 1), 2000);
+      timer = setInterval(() => show(current + 1), 3000);
   }
   function setMode(next) {
     mode = next;
